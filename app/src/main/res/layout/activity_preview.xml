@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/previewRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:keepScreenOn="true">
+
+    <io.github.lighteastds.purelook.ui.OtoscopeSurfaceView
+        android:id="@+id/otoscopeSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Waiting indicator -->
+    <LinearLayout
+        android:id="@+id/waitingOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ProgressBar
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:indeterminateTint="@color/accent_primary" />
+
+        <TextView
+            android:id="@+id/tvWaiting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/preview_waiting"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Top Control Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/action_cancel"
+            android:padding="9dp"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:id="@+id/tvStreamBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_pill"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="@string/preview_waiting"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnGyroLock"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/preview_gyro_unlocked"
+            android:padding="9dp"
+            android:src="@drawable/ic_lock_open" />
+
+        <ImageButton
+            android:id="@+id/btnRotateOffset"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/preview_rotate_fmt"
+            android:padding="9dp"
+            android:src="@drawable/ic_rotate" />
+
+        <ImageButton
+            android:id="@+id/btnShape"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/preview_shape_circle"
+            android:padding="9dp"
+            android:src="@drawable/ic_circle" />
+
+        <ImageButton
+            android:id="@+id/btnDiagOverlay"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/btn_diagnostics"
+            android:padding="9dp"
+            android:src="@drawable/ic_info" />
+    </LinearLayout>
+
+    <!-- Recording Timer Pill -->
+    <TextView
+        android:id="@+id/tvRecordTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="66dp"
+        android:background="@drawable/bg_pill"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="5dp"
+        android:text="● 00:00"
+        android:textColor="@color/accent_red"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Live Diagnostics Overlay (hidden by default) -->
+    <TextView
+        android:id="@+id/tvDiagOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginTop="104dp"
+        android:background="#CC0B0F14"
+        android:fontFamily="monospace"
+        android:padding="10dp"
+        android:textColor="@color/accent_primary"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <!-- Bottom Action Bar -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="18dp">
+
+        <ImageButton
+            android:id="@+id/btnPreviewGallery"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/btn_gallery"
+            android:padding="13dp"
+            android:src="@drawable/ic_gallery" />
+
+        <ImageButton
+            android:id="@+id/btnMirror"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/preview_mirror_left"
+            android:padding="13dp"
+            android:src="@drawable/ic_flip" />
+
+        <ImageButton
+            android:id="@+id/btnTakePhoto"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginHorizontal="14dp"
+            android:background="@drawable/bg_circle_btn"
+            android:backgroundTint="@color/accent_primary"
+            android:contentDescription="@string/photo_saved"
+            android:padding="16dp"
+            android:src="@drawable/ic_camera" />
+
+        <ImageButton
+            android:id="@+id/btnRecordVideo"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_circle_btn"
+            android:contentDescription="@string/video_started"
+            android:padding="14dp"
+            android:src="@drawable/ic_videocam" />
+    </LinearLayout>
+</FrameLayout>

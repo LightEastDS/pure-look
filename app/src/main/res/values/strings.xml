@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pure Look</string>
+    <string name="subtitle_privacy">纯净零广告 · 仅需基础网络权限</string>
+
+    <string name="status_connected">已连接设备</string>
+    <string name="status_searching">正在搜索设备…</string>
+    <string name="status_disconnected">未连接掏耳勺</string>
+    <string name="status_wifi_bound">已锁定 Wi-Fi 通道</string>
+    <string name="status_wifi_unbound">未检测到 Wi-Fi 连接</string>
+
+    <string name="label_model">设备型号</string>
+    <string name="label_battery">剩余电量</string>
+    <string name="label_remaining">预计可用</string>
+    <string name="label_device_ip">设备地址</string>
+    <string name="value_placeholder">— —</string>
+    <string name="battery_charging">充电中</string>
+    <string name="battery_full">已充满</string>
+    <string name="minutes_fmt">%d 分钟</string>
+
+    <string name="btn_open_wifi">连接掏耳勺 Wi-Fi</string>
+    <string name="btn_start_preview">开始观察</string>
+    <string name="btn_force_preview">直接进入画面</string>
+    <string name="btn_gallery">本地相册</string>
+    <string name="btn_diagnostics">诊断与设置</string>
+
+    <string name="tip_wifi_guide">请先在系统 Wi-Fi 中连接掏耳勺热点（如 AIR-ES-xxxx）。若系统提示「此 WLAN 无法上网」，请选择「保持连接」。</string>
+
+    <string name="preview_waiting">正在等待画面信号…</string>
+    <string name="preview_connected_fmt">%1$s · %2$d FPS</string>
+    <string name="preview_gyro_unlocked">陀螺仪跟随</string>
+    <string name="preview_gyro_locked">画面方向已锁定</string>
+    <string name="preview_mirror_left">左耳（正常）</string>
+    <string name="preview_mirror_right">右耳（镜像）</string>
+    <string name="preview_shape_circle">圆形视野</string>
+    <string name="preview_shape_full">方形全画幅</string>
+    <string name="preview_rotate_fmt">旋转偏移 +%d°</string>
+    <string name="photo_saved">照片已保存到相册</string>
+    <string name="photo_save_failed">保存照片失败</string>
+    <string name="video_started">开始录像</string>
+    <string name="video_saved">视频已保存到相册</string>
+    <string name="video_failed">录像失败：%s</string>
+    <string name="no_frame_yet">暂未收到画面</string>
+
+    <string name="gallery_title">本地相册</string>
+    <string name="gallery_empty">暂无照片或视频</string>
+    <string name="action_share">分享</string>
+    <string name="action_delete">删除</string>
+    <string name="delete_confirm_title">删除文件</string>
+    <string name="delete_confirm_msg">确定要删除这张照片/视频吗？</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确定</string>
+    <string name="deleted_ok">已删除</string>
+    <string name="deleted_fail">删除失败</string>
+
+    <string name="diag_title">离线诊断与高级设置</string>
+    <string name="diag_custom_ip_hint">自定义设备 IP（留空则自动探测 192.168.0.10 等）</string>
+    <string name="diag_save_ip">保存 IP</string>
+    <string name="diag_copy_logs">复制日志</string>
+    <string name="diag_logs_copied">已复制诊断日志到剪贴板</string>
+    <string name="diag_close">关闭</string>
+    <string name="diag_ip_saved">已更新目标 IP</string>
+</resources>

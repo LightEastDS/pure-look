@@ -1,9 +1,25 @@
-*.xapk
-*.apk
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Local machine config & signing secrets
+local.properties
+keystore.properties
 *.jks
 *.keystore
-*.idsig
+
+# IDE files
+.idea/
+*.iml
+.DS_Store
+
+# Binary / local archive artifacts
+*.apk
+*.aab
+*.xapk
 .work/
 tools/
-__pycache__/
-*.pyc

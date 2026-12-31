@@ -1,55 +1,56 @@
 # Pure Look
 
-**Pure Look** 是针对无线可视掏耳勺配套 App（原版 `AIR-Look 3.0` / `com.air.airlook`）打造的**极简权限、零敏感权限、无广告纯净版**。
+> **100% 开源原创、零广告、零跟踪、零危险权限的 Wi-Fi 可视掏耳勺 Android 客户端。**
 
-原版 App 实际业务仅有 293 个类与 1 个画面库（`libmlcamera-2.5.so`），却捆绑了 15+ 家广告与统计追踪 SDK，并索要包括**后台定位、精确定位、全套蓝牙、存储读写、读取手机状态**在内的 26 项权限。本项目通过自动化逆向修补脚本去除全部多余权限与广告组件，仅保留连接耳勺局域网 Wi-Fi 所需的 4 项普通网络权限。
+Pure Look 是一款采用纯 Kotlin 从零重写的 Android 原生应用，专为支持本地 Wi-Fi 热点的可视掏耳勺（如 `AIR-ES-*`、`JesHome-*`、`MZ Endoscope-*`、`Otoscopia-*`、`Z10/Z40-*` 等常见方案）打造。不包含任何第三方广告/统计 SDK，也不包含任何专有 `.so` 二进制库。
 
-> **直接下载安装包**：前往 [Releases 最新版本](https://github.com/LightEastDS/pure-look/releases/latest) 下载 `Pure-Look_3.0.apk`（单 APK 通用包，Android 10+ 适用，包名 `com.air.airlook.pure`，可与原版共存）。
+## 核心特性
 
----
+- **极致隐私与最小权限**：仅声明 **4 项普通安装期网络权限**，**零弹窗权限**（不申请定位、蓝牙、相机、麦克风、存储、通话或广告 ID 等任何敏感权限）：
+  - `android.permission.INTERNET`
+  - `android.permission.ACCESS_NETWORK_STATE`
+  - `android.permission.CHANGE_NETWORK_STATE`
+  - `android.permission.ACCESS_WIFI_STATE`
+- **零 `.so` 原生库**：MJPEG 帧解码与 H.264 MP4 录像全部采用 Android 系统原生 `BitmapFactory` + `MediaCodec`/`MediaMuxer`，APK 体积仅约 2~3 MB，全架构通用。
+- **全协议自动兼容**：
+  - **UDP 50000**：自动探测设备 IP（`192.168.0.10`、Wi-Fi 网关、`192.168.10.123`、`192.168.1.1` 及自定义 IP），获取实时电量、充电状态、预估续航及主板型号。
+  - **UDP 8032**：同时兼容 U1（`0x66` 头）、U2（1472 字节包）和 U3（51 字节头双缓冲乱序重组 + 自动去扰）三种常见视频流格式。
+  - **TCP 7060**：同时兼容 `BoundaryS`/`BoundaryE` 分隔帧流及原始 MJPEG 流，连接后自动锁定活跃通道。
+- **实用观察体验**：
+  - Wi-Fi 路由自动锁定（`ConnectivityManager.requestNetwork` + `bindProcessToNetwork`），开着移动数据也能直连无外网掏耳勺热点。
+  - 陀螺仪三轴防抖自动旋转 + 一键锁定方向 + 手动 90° 校准偏移。
+  - 左耳/右耳水平镜像翻转、圆形/全画幅视野切换、双指缩放与拖动。
+  - 拍照（保存至系统相册 `Pictures/PureLook`）与 MP4 录像（保存至 `Movies/PureLook`），Android 10+ 零存储权限。
+  - 内置纯本地离线诊断面板（支持查看连接协议、帧率、原始陀螺仪数值并一键复制日志，绝不联网上传）。
 
-## 原版 vs Pure Look 对比
+## 使用说明
 
-| 项目 | 原版 (`com.air.airlook`) | Pure Look (`com.air.airlook.pure`) |
-| --- | --- | --- |
-| **敏感 / 运行时权限** | 后台定位、精确/粗略定位、蓝牙扫描/连接/广播、外部存储读写、读取手机状态等 | **0 项**（全程零权限弹窗） |
-| **权限声明总数** | 26 项 + `<queries>`（探测 Root 工具及已安装应用列表） | **仅 4 项普通网络权限**（`INTERNET`、`ACCESS_NETWORK_STATE`、`CHANGE_NETWORK_STATE`、`ACCESS_WIFI_STATE`） |
-| **原生动态库 (`.so`)** | 12 个（含 11 个广告/崩溃/风控追踪库） | **仅 1 个**（`libmlcamera-2.5.so`） |
-| **广告与追踪组件** | 穿山甲、AppLovin、Mintegral、Bigo、Yandex、Facebook 隐藏 dex、AppMetrica、Unity Ads、Vungle、InMobi、TopOn、阿里云 SLS 等 | **彻底移除**（移除全部广告 Provider / Service / Receiver / Activity 与开屏广告，秒进主页） |
-| **连接耳勺流程** | 强行索要定位 + GPS + 蓝牙权限（手动连上 Wi-Fi 后仍拦截） | 未连接时点击按钮**直接跳转系统 Wi-Fi 设置**；连上耳勺热点返回即自动绑定 Wi-Fi 并识别设备，点“开始”直接看画面 |
-| **网络安全配置** | 全局允许明文 HTTP + 30 个穿山甲/拼多多域名 + 信任用户证书 | 全局禁止明文 HTTP，仅放行耳勺局域网 `192.168.10.123` / `192.168.1.1` |
-| **拍照与录像** | 申请传统外置存储权限 | Android 10+ 使用应用专属目录 + `MediaStore` 自动存入系统相册（`DCIM/AIRLookPhoto`、`Movies/AIRLookVideo`），无需任何存储权限 |
+1. 从 [Releases](https://github.com/LightEastDS/pure-look/releases) 下载最新版 `Pure-Look-v1.0.0.apk` 并安装。
+2. 打开掏耳勺电源，点击首页「连接掏耳勺 Wi-Fi」，在系统设置中连接设备热点（例如 `AIR-ES-xxxx`）。
+3. 如果 Android 弹出「此 WLAN 无法上网，是否保持连接？」，请选择 **保持连接**。
+4. 返回 Pure Look，首页自动识别电量和型号后点击「开始观察」（也可直接点击「直接进入画面」强制直连视频流）。
 
----
+## 本地编译与测试
 
-## 安装与使用说明
+需要 **JDK 21** 与 **Android SDK (API 35)**：
 
-1. 从 [Releases](https://github.com/LightEastDS/pure-look/releases/latest) 下载 `Pure-Look_3.0.apk` 并直接安装（包名为 `com.air.airlook.pure`，桌面名称为 **Pure Look**，可与原版共存对比）。
-2. 开启耳勺电源，打开 **Pure Look**，点击首页**未连接 / 点击连接设备**按钮，将自动打开手机系统 Wi-Fi 列表。
-3. 连接耳勺发出的 Wi-Fi 热点（若系统弹出“当前 WLAN 不可上网，是否切换可用网络”，请选择**保持连接 / 不切换**）。
-4. 切回 **Pure Look**，App 会自动通过局域网检测耳勺电量与型号，点击**开始**即可进入实时画面。
-
----
-
-## 本地自行复现构建
-
-本仓库不分发原版 XAPK/APK 源码或二进制，你可自行准备原版 `AIR-Look_3.0_APKPure.xapk` 后用脚本一键复现构建与完整校验：
-
-### 环境要求
-- Python 3.10+（仅使用标准库，无需额外安装 pip 包）
-- JDK（需包含 `java` 与 `keytool`）
-
-### 构建命令
 ```bash
-python build_pure_look.py \
-  --input AIR-Look_3.0_APKPure.xapk \
-  --output Pure-Look_3.0.apk
+# 运行协议层单元测试（含 UDP U1/U2/U3 重组、TCP 分帧、陀螺仪解算）
+./gradlew testDebugUnitTest
+
+# 编译 Debug / Release APK
+./gradlew assembleDebug assembleRelease
 ```
 
-脚本会自动下载所需工具（`APKEditor`、`apktool`、`baksmali`、`smali`、`uber-apk-signer`）至本地 `tools/` 目录，完成拆包合并、清单清理、字节码修补、冗余动态库/广告资源剔除、重新打包、zipalign 对齐、v2/v3 签名，并自动运行全套签名、权限、对齐与字节码断言校验。
+如需使用自定义签名密钥编译 Release 包，可在项目根目录创建 gitignored 的 `keystore.properties`：
 
----
+```properties
+storeFile=/path/to/release.jks
+storePassword=your_store_password
+keyAlias=your_alias
+keyPassword=your_key_password
+```
 
-## 免责声明
+## 开源协议
 
-本项目仅用于个人合法拥有硬件的隐私保护与权限最小化学习研究，不提供任何原版商业软件分发。
+本项目基于 [MIT License](LICENSE) 开源，所有源代码与图标资源均为洁净室原创实现，仅供设备所有者合法自用与学习交流。
