@@ -1,0 +1,9 @@
+*.xapk
+*.apk
+*.jks
+*.keystore
+*.idsig
+.work/
+tools/
+__pycache__/
+*.pyc
